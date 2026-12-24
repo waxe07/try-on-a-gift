@@ -1,0 +1,78 @@
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0b0c0e;overflow:hidden;overscroll-behavior:none}
+/* SF Pro is taken by its exact name: with the common name the system may silently use a lookalike. On iPhone and Mac it is the system font.
+   Letter spacing makes SF Pro Display at small sizes as wide as the lines in the app. */
+@font-face{font-family:TG;font-weight:400;src:local('SFProText-Regular'),local('SF Pro Text Regular'),local('SFProDisplay-Regular'),local('SF Pro Display Regular')}
+@font-face{font-family:TG;font-weight:500;src:local('SFProText-Medium'),local('SF Pro Text Medium'),local('SFProDisplay-Medium'),local('SF Pro Display Medium')}
+@font-face{font-family:TG;font-weight:600;src:local('SFProText-Semibold'),local('SF Pro Text Semibold'),local('SFProDisplay-Semibold'),local('SF Pro Display Semibold')}
+@font-face{font-family:TG;font-weight:700;src:local('SFProText-Bold'),local('SF Pro Text Bold'),local('SFProDisplay-Bold'),local('SF Pro Display Bold')}
+body{font-family:TG,-apple-system,BlinkMacSystemFont,Inter,Roboto,'Segoe UI',sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;user-select:none;-webkit-user-select:none}
+.apple *{letter-spacing:normal!important}
+#stage{position:absolute;inset:0;overflow:hidden}
+#phone{position:absolute;left:50%;top:50%;margin:-437px 0 0 -201px;width:402px;height:874px;overflow:hidden;background:#000;touch-action:none;transform-origin:50% 50%}
+.framed #phone{border-radius:62px;box-shadow:0 0 0 11px #0b0b0d,0 0 0 12.5px #6d6d72}
+#phone>*{position:absolute;left:0;top:0}
+.header{width:402px;overflow:hidden}
+.header-bg,.header canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.music{position:absolute;left:0;bottom:0;width:402px;height:24px;padding-top:1.3px;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;letter-spacing:.15px}
+.music b{font-weight:600;color:#fff}.music span{font-weight:400;margin-left:1px}.music svg{flex:none}.music svg:first-child{color:#fff}
+.list,.pages{width:402px;height:0}
+.list>*,.page>*{position:absolute}
+.note{left:32px;width:338px;display:flex;justify-content:space-between;font-size:13px;line-height:15px;letter-spacing:.35px;color:#8d8e93}
+.card{left:16px;width:370px;border-radius:26px;background:#1c1c1d}
+.channel{height:84px}
+.channel img{position:absolute;left:16px;top:12px;width:60px;height:60px;border-radius:50%}
+.channel b{position:absolute;left:86px;top:12.8px;font-size:16px;line-height:19px;font-weight:600;letter-spacing:.3px}
+.channel time{position:absolute;right:20px;top:15.6px;font-size:14px;line-height:16px;letter-spacing:.3px;color:#98989e}
+.channel p{position:absolute;left:86px;top:32.1px;width:264px;white-space:nowrap;font-size:15px;line-height:20px;letter-spacing:.4px;color:#98989e}
+.row{position:relative;height:69px;padding:16.4px 16px 0;font-size:17px;line-height:20px;font-weight:400;letter-spacing:.35px}
+.row small{display:block;margin-bottom:3px;font-size:14px;line-height:16px;letter-spacing:.3px}
+.row+.row::before{content:'';position:absolute;left:16px;right:16px;top:-.35px;height:.35px;background:#5454588c}
+.row.link{color:#5186ef}.row.link small{color:#fff}.row svg{position:absolute;right:11px;top:22.5px}
+.pill{background:#0000009c;pointer-events:none}
+.pill.soft{border-radius:99px;background:#ffffff1f}
+.tabs{height:40px;pointer-events:none}
+.tab{position:absolute;top:0;height:40px;line-height:40px;font-size:15px;font-weight:500;letter-spacing:.45px;display:flex;justify-content:center;white-space:nowrap}
+.tab i{display:flex;align-items:center;gap:1px;margin-left:2.5px}.tab img{width:18px;height:18px;object-fit:contain}
+.pages{overflow:visible}
+.page{position:absolute;left:0;top:0;width:402px}
+.chips{left:0;top:56px;width:402px;display:flex;justify-content:center;gap:2px;font-size:15px;font-weight:500;letter-spacing:.35px;white-space:nowrap}
+.chips span{display:flex;align-items:center;gap:3px;height:34px;padding:0 12px;border-radius:17px}
+.chips .on{background:#98989e26}.chips img{width:20px;height:20px}
+.gift{width:116.67px;height:116.67px;border-radius:16px}
+.gift canvas,.gift img,.gift svg{position:absolute}
+.gift canvas{left:0;top:0;width:116.67px;height:116.67px;border-radius:16px}
+.gift img{left:14.33px;top:14.330px;width:88px;height:88px;object-fit:contain}
+.gift svg{right:-2px;top:-2px;overflow:visible}
+.gift b{position:absolute;right:-16.500px;top:14.500px;width:70px;text-align:center;transform:rotate(45deg);font-size:9px;line-height:11px;font-weight:600;letter-spacing:.25px}
+.post{overflow:hidden;background-size:cover}.post canvas{width:100%;height:100%;display:block}
+.post span{position:absolute;left:7px;bottom:6px;display:flex;align-items:center;gap:4px;font-size:13px;line-height:16px;font-weight:500;letter-spacing:.3px;text-shadow:0 0 3px #0007}
+.edge{width:402px;pointer-events:none}
+.edge.top{height:182px;background:linear-gradient(#000000eb 45%,#000000d9 62%,#000000b0 73%,#00000061 85%,#0000001c 95%,#0000);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}
+.edge.bottom{top:auto!important;bottom:0;height:112px;background:linear-gradient(#0000,#0000001f 10%,#0000005c 26%,#000000a6 46%,#000000bf 66%)}
+.send{left:30px!important;top:792px!important;width:342px;height:52px;border-radius:26px;background:#5186ef;text-align:center;font-size:17px;line-height:54px;font-weight:600;letter-spacing:.4px}
+.send::after{content:'';position:absolute;inset:0;border-radius:26px;background:linear-gradient(#73b2f4 0 .67px,#6ba7f3 .67px 1px,#629bf1 1px 1.33px,#598ff0 1.33px 2px,#5186ef00 6px,#5186ef00 46px,#598ff0 50px 50.67px,#629bf1 50.67px 51px,#6ba7f3 51px 51.33px,#73b2f4 51.33px);-webkit-mask:linear-gradient(90deg,#0000 1%,#000 9% 91%,#0000 99%);mask:linear-gradient(90deg,#0000 1%,#000 9% 91%,#0000 99%)}
+.avatar{width:100px;height:100px;border-radius:50%;overflow:hidden;transform-origin:0 0;background:#000}
+.avatar img{width:100%;height:100%;display:block}
+/* The top of the island is hardware and does not stretch: cut everything the drop would push upwards. */
+.goo{width:402px;height:260px;pointer-events:none;clip-path:inset(14px 0 0)}
+.name,.status{width:402px;pointer-events:none;white-space:nowrap;transform-origin:50% 50%;display:flex;justify-content:center;align-items:center}
+.name{height:34px;font-size:28px;font-weight:500;letter-spacing:.36px;gap:4px}
+.name img{width:26px;height:26px;object-fit:contain}
+.status{height:30px;font-size:17px;font-weight:400;letter-spacing:.35px}
+.status span:not(.level){position:relative;top:1.2px}
+.status .level{position:relative;top:-.7px;width:30px;height:30px;margin-right:-1px;color:#fff}
+.status.plain .level{color:#5186ef}.status.plain .level::before{content:'';position:absolute;left:10px;top:8px;width:10px;height:12px;background:#fff}.status.plain .level svg{position:relative}
+.count{color:#98989e}.count span:not(.level){position:absolute;top:6.2px}
+.level{display:grid;place-items:center}.level svg{display:block}
+.glass{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.glass>*{position:absolute;left:0;top:0;width:100%;height:100%}
+.glass-art{overflow:visible}
+.glass-shine{opacity:0}
+.ink{pointer-events:none;width:0;height:0}
+.ink>*{position:absolute}
+.try{width:42px;height:42px;margin:-21px;object-fit:contain}
+.btn>span{display:block;line-height:44px}.btn.text>span{position:relative;top:1.3px}.btn svg{display:block}
+.btn{display:grid;place-items:center;height:44px;font-size:17px;font-weight:500;letter-spacing:.5px}
+.clock{left:0;width:140px;top:22px!important;text-align:center;font-size:17px;font-weight:600;letter-spacing:.2px;pointer-events:none}
+.system{left:0;top:0;width:402px;height:62px;pointer-events:none}
