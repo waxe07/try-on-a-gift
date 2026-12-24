@@ -1,0 +1,1 @@
+{"name":"try-on-a-gift","private":true,"type":"module","scripts":{"build":"node build.mjs","check":"tsc"},"devDependencies":{"esbuild":"^0.25.0","typescript":"^5.6.0"}}
